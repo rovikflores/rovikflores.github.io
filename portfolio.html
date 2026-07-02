@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Rovik Flores — Full portfolio archive. Graphic design, motion graphics, animation, and brand design projects." />
+
+  <meta property="og:title" content="Portfolio — Rovik Flores" />
+  <meta property="og:description" content="Full archive of design work by Rovik Flores." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rovikflores.github.io/portfolio.html" />
+
+  <title>Portfolio — Rovik Flores</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="nav scrolled" role="navigation" aria-label="Main navigation">
+    <div class="nav__inner">
+      <a class="nav__logo" href="index.html">
+        <span class="nav__logo-mark">
+          <svg width="22" height="25" viewBox="0 0 200 230" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="35,40 95,75 95,180 35,145" fill="#E8E9EB" />
+            <path
+              d="M 95 95 C 95 60, 130 45, 160 45 C 185 45, 200 65, 200 90 C 200 115, 182 130, 158 130 C 138 130, 122 118, 110 100 L 95 130 Z"
+              fill="#C2541F" />
+          </svg>
+        </span>
+        Rovik Flores
+      </a>
+
+      <button class="nav__toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav__links">
+        <li><a href="index.html#work">Home</a></li>
+        <li><a href="portfolio.html" class="active">Portfolio</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#experience">Experience</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+
+  <!-- ARCHIVE HEADER -->
+  <header class="archive-header">
+    <div class="container">
+      <span class="section-tag">Full archive</span>
+      <h1>The complete<br>body of work</h1>
+      <p>
+        A running collection of graphic design, motion graphics, packaging, and brand
+        identity projects — updated as new work ships.
+      </p>
+
+      <div class="filter-row">
+        <button class="filter-chip active" data-filter="all">All</button>
+        <button class="filter-chip" data-filter="graphic-design">Graphic Design</button>
+        <button class="filter-chip" data-filter="motion">Motion & Animation</button>
+        <button class="filter-chip" data-filter="branding">Branding</button>
+        <button class="filter-chip" data-filter="packaging">Packaging</button>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- ARCHIVE GRID -->
+  <section class="section" style="padding-top:3.5rem;">
+    <div class="container">
+
+      <div class="archive-grid stagger-parent">
+
+        <!--
+          ════════════════════════════════════════════════════
+          HOW TO ADD A NEW PROJECT:
+          1. Copy one <div class="archive-card reveal" ...> block below
+          2. Update: data-category, image src, tag text, title
+          3. Add the cover image to images/
+          4. To make a project span 2 columns (feature it), add
+             the class "archive-card--feature" next to "archive-card"
+
+          ABOUT CASE STUDY PAGES (optional, for later):
+          Cards are plain <div>s right now — no case study pages yet.
+          When you build a case study page for a project, change its
+          opening tag from <div class="archive-card..."> to
+          <a class="archive-card..." href="your-case-study.html">
+          and add </a> instead of </div> at the end of that card.
+          ════════════════════════════════════════════════════
+        -->
+
+        <!-- Featured: Trifactor (spans 2 cols) -->
+        <a class="archive-card archive-card--feature reveal" data-category="graphic-design" href="project/trifactor-rrs-2026/index.html">
+          <div class="archive-card__media">
+            <img src="images/trifactor-cover.webp" alt="Trifactor Run and RunSwim 2026" loading="lazy"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+            <div class="img-placeholder" style="display:none;">Add image → images/trifactor-cover.webp</div>
+          </div>
+          <div class="archive-card__info">
+            <span class="archive-card__tag">Graphic Design</span>
+            <h3 class="archive-card__title">Trifactor Run and RunSwim 2026</h3>
+          </div>
+        </a>
+
+        <div class="archive-card reveal" data-category="motion">
+          <a class="archive-card__media playable-video" href="https://vimeo.com/757797151?fl=pl&fe=sh" data-video-src="https://player.vimeo.com/video/757797151?autoplay=1" target="_blank" rel="noopener">
+            <img src="images/velox-cover.webp" alt="Velox Networks" loading="lazy"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+            <div class="img-placeholder" style="display:none;">Add image → images/velox-cover.webp</div>
+            <div class="play-btn">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+            </div>
+          </a>
+          <div class="archive-card__info">
+            <span class="archive-card__tag">Motion & Animation</span>
+            <h3 class="archive-card__title">Velox Networks</h3>
+          </div>
+        </div>
+
+        <!-- KIS Books App -->
+        <a class="archive-card reveal" data-category="motion" href="project/kis-books-app/index.html">
+          <div class="archive-card__media">
+            <img src="images/kisbooks-cover.webp" alt="KIS Books App" loading="lazy"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+            <div class="img-placeholder" style="display:none;">Add image → images/kisbooks-cover.webp</div>
+          </div>
+          <div class="archive-card__info">
+            <span class="archive-card__tag">Motion & Animation</span>
+            <h3 class="archive-card__title">KIS Books App</h3>
+          </div>
+        </a>
+
+        <!-- Perrie's Seafood Grill -->
+        <div class="archive-card reveal" data-category="branding">
+          <div class="archive-card__media">
+            <img src="images/perries-cover.webp" alt="Perrie's Seafood Grill" loading="lazy"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+            <div class="img-placeholder" style="display:none;">Add image → images/perries-cover.webp</div>
+          </div>
+          <div class="archive-card__info">
+            <span class="archive-card__tag">Brand Redesign</span>
+            <h3 class="archive-card__title">Perrie's Seafood Grill</h3>
+          </div>
+        </div>
+
+        <!-- Placeholder slot for next project -->
+        <div class="archive-card reveal" style="cursor:default;" data-category="all">
+          <div class="archive-card__media">
+            <div class="img-placeholder" style="display:flex;">
+              <span style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+                <span style="font-size:1.3rem;">＋</span>
+                Add your next project here
+              </span>
+            </div>
+          </div>
+          <div class="archive-card__info">
+            <span class="archive-card__tag">Your Category</span>
+            <h3 class="archive-card__title">Coming Soon</h3>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year"></span> Rovik Flores. Built by hand in VS Code.</p>
+      <div class="social-links">
+        <a href="https://www.instagram.com/rovikflores/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.linkedin.com/in/rovik-lemuel-flores-42b963170/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>
