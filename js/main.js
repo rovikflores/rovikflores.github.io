@@ -122,13 +122,13 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
 
 // ─── Playable Inline Videos ──────────────────────────────────
 document.querySelectorAll('.playable-video').forEach(trigger => {
-  trigger.addEventListener('click', function(e) {
+  trigger.addEventListener('click', function (e) {
     const videoSrc = this.getAttribute('data-video-src');
     if (!videoSrc) return;
-    
+
     e.preventDefault();
     e.stopPropagation();
-    
+
     const iframe = document.createElement('iframe');
     iframe.src = videoSrc;
     iframe.style.position = 'absolute';
@@ -139,10 +139,48 @@ document.querySelectorAll('.playable-video').forEach(trigger => {
     iframe.style.border = '0';
     iframe.setAttribute('allow', 'autoplay; fullscreen; picture-in-picture');
     iframe.setAttribute('allowfullscreen', 'true');
-    
+
     this.innerHTML = '';
     this.appendChild(iframe);
     this.classList.add('is-playing');
   });
 });
 
+// ─── Hero Gradient Glow (cursor spotlight) ────────────────────
+(function () {
+  const glow = document.getElementById('heroGlow');
+  const hero = document.querySelector('.hero');
+  if (!glow || !hero) return;
+
+  // Current interpolated position (percentage of hero dims)
+  let curX = 30, curY = 50;
+  // Target position the glow is chasing
+  let tgtX = 30, tgtY = 50;
+  // Whether the mouse is currently inside the hero
+  let active = false;
+
+  hero.addEventListener('mousemove', e => {
+    const rect = hero.getBoundingClientRect();
+    tgtX = ((e.clientX - rect.left) / rect.width) * 100;
+    tgtY = ((e.clientY - rect.top) / rect.height) * 100;
+    active = true;
+  });
+
+  // hero.addEventListener('mouseleave', () => {
+  //   // Drift back to default resting position
+  //   tgtX = 10;
+  //   tgtY = 20;
+  //   active = false;
+  // });
+
+  // Lerp factor: lower = smoother/slower, higher = snappier
+  const EASE = 0.07;
+
+  (function animate() {
+    curX += (tgtX - curX) * EASE;
+    curY += (tgtY - curY) * EASE;
+    glow.style.setProperty('--glow-x', curX.toFixed(2) + '%');
+    glow.style.setProperty('--glow-y', curY.toFixed(2) + '%');
+    requestAnimationFrame(animate);
+  })();
+})();
