@@ -267,7 +267,7 @@ p {
 
 .hero__title .accent-underline {
   position: relative;
-  display: block;
+  display: inline-block;
 }
 
 .hero__title .accent-underline::after {
