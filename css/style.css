@@ -573,7 +573,7 @@ p {
 
 .archive-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 1.5rem;
   margin-top: 3rem;
 }
@@ -654,13 +654,9 @@ p {
   font-weight: 600;
 }
 
-/* "order in chaos" detail: featured archive card spans 2 cols, breaking the grid once */
-.archive-card--feature {
-  grid-column: span 2;
-}
-
+/* featured archive card — same size as other cards in 4-col grid */
 .archive-card--feature .archive-card__media {
-  aspect-ratio: 16/8;
+  aspect-ratio: 4/3;
 }
 
 /* =========================================
@@ -942,11 +938,7 @@ p {
   }
 
   .archive-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .archive-card--feature {
-    grid-column: span 1;
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
@@ -1006,6 +998,10 @@ p {
   .footer__inner {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .archive-grid {
+    grid-template-columns: 1fr;
   }
 }
 
